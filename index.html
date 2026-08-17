@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>দৈনিক সংবাদ — বাংলা নিউজ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif;background:#f1f3f4;color:#17221d}
+a{text-decoration:none;color:inherit}
+.top{height:74px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 1px 5px #0002;position:sticky;top:0;z-index:20}
+.logo{font-size:31px;font-weight:900;color:#111}
+.logo small{display:block;font-size:10px;letter-spacing:2px;text-align:center;margin-top:-4px}
+.menu-btn{border:0;background:#075b3b;color:#fff;width:48px;height:44px;border-radius:5px;font-size:26px;cursor:pointer}
+.searchbar{background:#007963;padding:40px 18px}
+.search{max-width:680px;margin:auto;display:flex;background:#fff;border-radius:10px;overflow:hidden}
+.search input{flex:1;border:0;padding:15px;font-size:17px;outline:none}
+.search button{border:0;background:#f5f5f5;padding:0 22px;font-size:17px;cursor:pointer}
+.nav{background:#073f2a;color:#fff;display:flex;gap:0;overflow:auto;padding-left:12px}
+.nav a{padding:17px 19px;white-space:nowrap;border-right:1px solid #ffffff2b}
+.container{max-width:1050px;margin:22px auto;padding:0 15px}
+.breaking{background:#fff;border-left:5px solid #007963;padding:15px;margin-bottom:20px;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 5px #0002;margin-bottom:18px}
+.hero img,.card img{width:100%;display:block;object-fit:cover}
+.hero img{height:330px}.card img{height:180px}
+.content{padding:15px}.title{font-size:24px;font-weight:800;margin:0 0 10px;line-height:1.35}.small-title{font-size:19px;font-weight:700;line-height:1.4;margin:0}
+.meta{color:#777;font-size:13px;margin-top:8px}
+.side-title{background:#073f2a;color:#fff;padding:12px 15px;font-size:19px;font-weight:700}
+.list{padding:0 15px}.list article{padding:15px 0;border-bottom:1px solid #ddd}
+footer{background:#073f2a;color:#fff;text-align:center;padding:35px 15px;margin-top:30px}
+.overlay{position:fixed;inset:0;background:#0008;display:none;z-index:40}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(86vw,360px);background:#083f2b;color:#fff;z-index:50;transform:translateX(-100%);transition:.25s;overflow:auto}
+.drawer.open{transform:translateX(0)}
+.overlay.open{display:block}
+.drawer-head{background:#007963;padding:25px 15px 32px}
+.close{background:none;border:0;color:#fff;font-size:38px;float:left;cursor:pointer}
+.drawer-search{clear:both;display:flex;background:#fff;border-radius:9px;overflow:hidden;margin-top:20px}
+.drawer-search input{min-width:0;flex:1;padding:12px;border:0;font-size:16px}
+.drawer-search button{border:0;padding:0 15px}
+.drawer a{display:block;padding:18px 28px;border-bottom:1px solid #ffffff45;font-size:19px}
+.drawer a.home{font-size:28px;padding:20px 28px}
+@media(max-width:700px){
+ .top{height:68px}.logo{font-size:25px}
+ .nav{display:none}.searchbar{padding:30px 12px}
+ .grid{grid-template-columns:1fr}.hero img{height:230px}.title{font-size:21px}
+ .container{padding:0 10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="openMenu()">☰</button>
+  <div class="logo">দৈনিক সংবাদ<small>THE DAILY NEWS</small></div>
+  <div style="width:48px"></div>
+</header>
+
+<section class="searchbar">
+  <form class="search" onsubmit="searchNews(event)">
+    <input id="search" placeholder="অনুসন্ধান করতে লিখুন">
+    <button>খুঁজুন</button>
+  </form>
+</section>
+
+<nav class="nav">
+  <a href="#">হোম</a><a href="#">জাতীয়</a><a href="#">আন্তর্জাতিক</a><a href="#">রাজনীতি</a>
+  <a href="#">অর্থনীতি</a><a href="#">খেলাধুলা</a><a href="#">বিনোদন</a><a href="#">বাংলাদেশ</a>
+  <a href="#">ইসলামী বিশ্ব</a><a href="#">বিশেষ প্রতিবেদন</a><a href="#">বিশেষ সংখ্যা</a>
+</nav>
+
+<main class="container">
+  <div class="breaking"><b>সর্বশেষ:</b> দেশের গুরুত্বপূর্ণ সব খবর একসাথে পড়ুন — নতুন খবর নিয়মিত আপডেট হচ্ছে।</div>
+  <div class="grid">
+    <section>
+      <article class="card hero">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80" alt="সংবাদ">
+        <div class="content">
+          <h1 class="title">দেশের সর্বশেষ খবর ও গুরুত্বপূর্ণ সংবাদ এক জায়গায়</h1>
+          <p>জাতীয়, আন্তর্জাতিক, রাজনীতি, অর্থনীতি ও অন্যান্য বিভাগের খবর পড়ুন সহজে।</p>
+          <div class="meta">আজ, ৬:২৪ পূর্বাহ্ণ</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1000&q=80" alt="নিউজ">
+        <div class="content"><h2 class="small-title">নতুন দিনের গুরুত্বপূর্ণ সংবাদ ও আপডেট</h2><div class="meta">বাংলাদেশ • সর্বশেষ</div></div>
+      </article>
+
+      <article class="card">
+        <div class="content"><h2 class="small-title">বিশেষ প্রতিবেদন: মানুষের জীবন ও সমাজের নানা গল্প</h2><p>বিস্তারিত প্রতিবেদন, মতামত এবং বিশেষ আয়োজন।</p></div>
+      </article>
+    </section>
+
+    <aside>
+      <div class="card">
+        <div class="side-title">সর্বশেষ সংবাদ</div>
+        <div class="list">
+          <article>জাতীয় পর্যায়ে নতুন গুরুত্বপূর্ণ সিদ্ধান্ত</article>
+          <article>আন্তর্জাতিক অঙ্গনে আলোচিত নতুন খবর</article>
+          <article>খেলাধুলায় আজকের উল্লেখযোগ্য আপডেট</article>
+          <article>বিনোদন জগতের সর্বশেষ খবর</article>
+          <article>অর্থনীতির বাজার পরিস্থিতির নতুন তথ্য</article>
+        </div>
+      </div>
+      <div class="card">
+        <div class="side-title">জনপ্রিয় বিভাগ</div>
+        <div class="list">
+          <article>বাংলাদেশ</article><article>ইসলামী বিশ্ব</article><article>রাজনীতি</article>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>© ২০২৬ দৈনিক সংবাদ — সর্বস্বত্ব সংরক্ষিত</footer>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <button class="close" onclick="closeMenu()">×</button>
+    <div style="font-size:27px;font-weight:800;text-align:center">দৈনিক সংবাদ</div>
+    <div class="drawer-search">
+      <input placeholder="অনুসন্ধান করতে লিখুন"><button>খুঁজুন</button>
+    </div>
+  </div>
+  <a class="home" href="#">⌂</a>
+  <a href="#">জাতীয়</a><a href="#">আন্তর্জাতিক</a><a href="#">রাজনীতি</a><a href="#">অর্থনীতি</a>
+  <a href="#">খেলাধুলা</a><a href="#">বিনোদন</a><a href="#">বাংলাদেশ</a><a href="#">ইসলামী বিশ্ব</a>
+  <a href="#">বিশেষ প্রতিবেদন</a><a href="#">বিশেষ সংখ্যা</a><a href="#">সম্পাদকীয়</a>
+</aside>
+
+<script>
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
+function searchNews(e){e.preventDefault();const q=document.getElementById('search').value.trim();if(q) alert('অনুসন্ধান: '+q)}
+</script>
+</body>
+</html>
